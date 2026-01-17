@@ -23,7 +23,7 @@
 
 ### After（1つのExcelファイルに集約！）
 ```
-給与賞与明細まとめ_YYYYMMDD.xlsx
+給与賞与明細まとめ.xlsx  ← 固定ファイル名（毎回上書き更新）
 ├── 給与シート（全ての給与データ）
 └── 賞与シート（全ての賞与データ）
 ```
@@ -149,7 +149,7 @@ def _format_sheet(self, worksheet):
 ```
 給与・賞与明細/
 ├── 実行.bat                          # ダブルクリックで実行
-├── 給与賞与明細まとめ_*.xlsx         # 出力ファイル
+├── 給与賞与明細まとめ.xlsx           # 出力ファイル（毎回上書き更新）
 ├── tools/                             # プログラム関連
 │   ├── extract_payslips_to_excel.py  # メインスクリプト
 │   ├── config.json.sample             # 設定ファイルのサンプル
@@ -206,7 +206,7 @@ python tools/extract_payslips_to_excel.py
 
 **出力例：**
 ```
-給与賞与明細まとめ_YYYYMMDD.xlsx
+給与賞与明細まとめ.xlsx  ← 固定ファイル名（毎回上書き更新）
 ├── 給与シート
 │   ├── 支払年月: 20XX年04月, 20XX年05月, ...
 │   ├── 稼働日数: XX, XX, ...

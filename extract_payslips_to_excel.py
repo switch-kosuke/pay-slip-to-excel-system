@@ -113,7 +113,6 @@ class PayslipExtractor:
         lines = text.split('\n')
         
         # 各行から「項目名 金額」のペアを抽出
-        # 例: "支払基本給 312,350 健康保険料計 16,340 自社株投資会積立金(大和証券) 7,700"
         for line in lines:
             # 漢字・カタカナ・ひらがな・記号で始まる項目名と、その後の数字をマッチ
             pattern = r'([ぁ-んァ-ヶー一-龠々()（）\w]+)\s+(-?\d{1,3}(?:,\d{3})*)'
@@ -338,9 +337,16 @@ def main():
         print("\n⚠ 処理するPDFファイルが見つかりませんでした")
         return
     
-    # Excel出力（親フォルダに出力）
-    output_path = base_dir / f"給与賞与明細まとめ_{datetime.now().strftime('%Y%m%d')}.xlsx"
-    print(f"\nステップ2: Excelファイルを作成中...")
+    # Excel出力（親フォルダに出力、固定ファイル名）
+    output_path = base_dir / "給与賞与明細まとめ.xlsx"
+    
+    # 既存ファイルがある場合は上書き
+    if output_path.exists():
+        print(f"\n既存のファイルを更新します: {output_path.name}")
+    else:
+        print(f"\n新規ファイルを作成します: {output_path.name}")
+    
+    print(f"ステップ2: Excelファイルを作成中...")
     extractor.create_excel(data, output_path)
     
     print("\n" + "=" * 60)
